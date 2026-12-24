@@ -41,6 +41,7 @@ location /<game>/ {
 ```yaml
 <game>-client:
   image: ghcr.io/alon-shviki/<game>-client:latest
+  pull_policy: always   # :latest moves on every merge
   ports:
     - "<dev-port>:80"   # dev-only direct access — portal serves the game at /<game>/
   depends_on:

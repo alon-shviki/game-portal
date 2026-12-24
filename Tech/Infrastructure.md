@@ -117,4 +117,4 @@ Every workflow's `build` gate runs cache → format → build → test before th
 
 **Portal-auth tests need Docker.** `PortalAuth.Tests` includes integration tests (`ApiTests.cs`) that spin up a real `postgres:17-alpine` via Testcontainers and hit every endpoint through `WebApplicationFactory` — migrations run unmodified, exactly like production. `dotnet test` therefore requires a running Docker daemon, both locally and in CI (GitHub's `ubuntu-latest` has one).
 
-To deploy a game change: push to `main` → CI builds + pushes the new image → `docker compose pull <service> && docker compose up -d`.
+To deploy a game change: push to `main` → CI builds + pushes the new image → `docker compose up -d`. The game services have `pull_policy: always`, so `up` always checks GHCR for the newest image. Starting without internet: `docker compose up -d --pull never` uses the images already on the machine.
