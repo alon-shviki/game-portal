@@ -1,3 +1,8 @@
+---
+name: adding-a-game
+description: Full checklist for adding a new game to the portal (repo, vault, auth, GitHub labels/CI/branch protection, compose, nginx). Use before creating or wiring in a new game.
+---
+
 # Adding a New Game
 
 Full checklist. Do these in order.
@@ -5,8 +10,8 @@ Full checklist. Do these in order.
 ## 1. Create the Game Repo
 
 ```bash
-mkdir ~/Desktop/<game-name>
-cd ~/Desktop/<game-name>
+mkdir ~/Desktop/projects/<game-name>
+cd ~/Desktop/projects/<game-name>
 git init
 git remote add origin git@github.com:alon-shviki/<game-name>.git
 ```
@@ -17,7 +22,7 @@ Write a `CLAUDE.md` at the root — see BH's as a template. Must include:
 - Hard rules for this game's architecture
 - The standard **Issue Triage**, **Agentic Workflow**, and **Auto-Issue Rule** sections (copy from BH's `CLAUDE.md`)
 
-**Do NOT copy the pipeline scripts** (`start-issue`, `start-task`, `auto-pr`, `finish-issue`, `lib.sh`) into the game repo — they live only in the portal and are repo-agnostic (they auto-detect the repo from cwd). Reference them by absolute path from the game's `CLAUDE.md`, exactly like Bullet Heaven does (`bash ~/Desktop/game/.claude/scripts/start-issue <n>`). Add a `.claude/scripts/` folder only for genuinely game-specific scripts.
+**Do NOT copy the pipeline scripts** (`start-issue`, `start-task`, `auto-pr`, `finish-issue`, `lib.sh`) into the game repo — they live only in the portal and are repo-agnostic (they auto-detect the repo from cwd). Reference them by absolute path from the game's `CLAUDE.md`, exactly like Bullet Heaven does (`bash ~/Desktop/projects/game/.claude/scripts/start-issue <n>`). Add a `.claude/scripts/` folder only for genuinely game-specific scripts.
 
 Add the game to `REPOS`/`ROOTS` in both `.claude/scripts/start-issue` and `.claude/scripts/start-task` in the portal repo so `start-issue <N>` and `start-task <name>` auto-detect it.
 
@@ -51,10 +56,10 @@ Notes/
 ## 4. Wire Into the Portal Vault
 
 ```bash
-ln -s ~/Desktop/<game-name>/Notes ~/Desktop/game/Games/<game-name>
+ln -s ~/Desktop/projects/<game-name>/Notes ~/Desktop/projects/game/Games/<game-name>
 ```
 
-Create `~/Desktop/game/Games/<Game Name>.md` hub page:
+Create `~/Desktop/projects/game/Games/<Game Name>.md` hub page:
 - 1-paragraph description
 - Tech stack list
 - Current status (done / pending)
@@ -90,7 +95,7 @@ gh label create "good first issue" --color "7057ff" --description "Good for newc
 **Issue templates** — copy from portal:
 ```bash
 mkdir -p .github/ISSUE_TEMPLATE
-cp ~/Desktop/game/.github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/
+cp ~/Desktop/projects/game/.github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/
 ```
 
 **CI workflow** — create a thin `.github/workflows/ci.yml` that **calls the portal's reusable workflow** (don't hand-write the build steps — they're single-source in `game-portal/.github/workflows/dotnet-ci.yml`):
@@ -127,4 +132,4 @@ EOF
 
 ## 8. Wire Docker Compose + Portal nginx
 
-Add the new game's nginx container to `~/Desktop/game/docker-compose.yml` AND a `location /<game>/` block to `~/Desktop/game/nginx.conf` (copy the `/bh/` block — proxy_pass with trailing slash + `sub_filter` base-href rewrite). See `Tech/Adding a New Game.md` for the exact snippets and the sub_filter contract (game index.html must contain the literal `<base href="/"`).
+Add the new game's nginx container to `~/Desktop/projects/game/docker-compose.yml` AND a `location /<game>/` block to `~/Desktop/projects/game/nginx.conf` (copy the `/bh/` block — proxy_pass with trailing slash + `sub_filter` base-href rewrite). See `Tech/Adding a New Game.md` for the exact snippets and the sub_filter contract (game index.html must contain the literal `<base href="/"`).

@@ -47,7 +47,7 @@ Matches Bullet Heaven's scale:
 - No `/register`/`/login` of its own — JWT via portal, same as BH.
 - No persistent save state needed: the entire loop is a single-run score chase, so the portal's one-score-per-game + top-10-leaderboard model is a complete fit, not a limitation.
 - Any per-run unlocks (ball variants, etc.) are transient within a run, not saved — no `localStorage` workaround required.
-- Ships as its own repo + `CLAUDE.md` + Notes vault + `Games/Orbit Break.md` hub page, following [[.claude/rules/adding-a-game|Adding a New Game]], once implementation begins.
+- Ships as its own repo + `CLAUDE.md` + Notes vault + `Games/Orbit Break.md` hub page, following [[Tech/Adding a New Game|Adding a New Game]], once implementation begins.
 
 ## Status
 

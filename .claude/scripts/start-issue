@@ -12,10 +12,10 @@ declare -A REPOS=(
   [ic]="alon-shviki/iron-crypt"
 )
 declare -A ROOTS=(
-  [portal]="$HOME/Desktop/game"
-  [bh]="$HOME/Desktop/Bullet-Heaven"
-  [ob]="$HOME/Desktop/orbit-break"
-  [ic]="$HOME/Desktop/iron-crypt"
+  [portal]="$HOME/Desktop/projects/game"
+  [bh]="$HOME/Desktop/projects/Bullet-Heaven"
+  [ob]="$HOME/Desktop/projects/orbit-break"
+  [ic]="$HOME/Desktop/projects/iron-crypt"
 )
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -35,7 +35,7 @@ fi
 # Resolve repo + root
 if [ -n "$SLUG" ]; then
   REPO="${REPOS[$SLUG]:-$SLUG}"
-  ROOT="${ROOTS[$SLUG]:-$HOME/Desktop/$SLUG}"
+  ROOT="${ROOTS[$SLUG]:-$HOME/Desktop/projects/$SLUG}"
 else
   FOUND_REPO=""; FOUND_ROOT=""
   for key in "${!REPOS[@]}"; do

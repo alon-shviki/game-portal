@@ -1,6 +1,6 @@
 # Agentic Scripts
 
-All pipeline scripts live in **one place** — the portal repo at `.claude/scripts/`. There are **no per-repo copies**: the game repos (Bullet Heaven, Orbit Break, Iron Crypt) reference them by absolute path (`bash ~/Desktop/game/.claude/scripts/<script>`), and the scripts auto-detect which repo you're in. Shared logic lives in `lib.sh`, sourced by `auto-pr` and `finish-issue`. No machine-local setup required.
+All pipeline scripts live in **one place** — the portal repo at `.claude/scripts/`. There are **no per-repo copies**: the game repos (Bullet Heaven, Orbit Break, Iron Crypt) reference them by absolute path (`bash ~/Desktop/projects/game/.claude/scripts/<script>`), and the scripts auto-detect which repo you're in. Shared logic lives in `lib.sh`, sourced by `auto-pr` and `finish-issue`. No machine-local setup required.
 
 ## start-issue
 
@@ -23,10 +23,10 @@ start-issue <number>           # no slug: auto-detects from git remote, then sea
 
 | Slug | Repo | Root |
 |------|------|------|
-| `portal` | `alon-shviki/game-portal` | `~/Desktop/game` |
-| `bh` | `alon-shviki/Bullet-Heaven` | `~/Desktop/Bullet-Heaven` |
-| `ob` | `alon-shviki/orbit-break` | `~/Desktop/orbit-break` |
-| `ic` | `alon-shviki/iron-crypt` | `~/Desktop/iron-crypt` |
+| `portal` | `alon-shviki/game-portal` | `~/Desktop/projects/game` |
+| `bh` | `alon-shviki/Bullet-Heaven` | `~/Desktop/projects/Bullet-Heaven` |
+| `ob` | `alon-shviki/orbit-break` | `~/Desktop/projects/orbit-break` |
+| `ic` | `alon-shviki/iron-crypt` | `~/Desktop/projects/iron-crypt` |
 
 To add a new game: add a row above **and** update `REPOS`/`ROOTS` maps in `.claude/scripts/start-issue` and `.claude/scripts/start-task`. Do **not** copy the scripts into the new repo — reference the portal's by absolute path.
 
@@ -46,7 +46,7 @@ start-task <branch-name>           # auto-detects repo from git remote
 Run from **inside** the worktree when issue work is complete.
 
 ```bash
-cd ~/Desktop/Bullet-Heaven/.worktrees/issue-4
+cd ~/Desktop/projects/Bullet-Heaven/.worktrees/issue-4
 finish-issue "Fixed the enemy spawn overlap by clamping spawn rings to the arena bounds. Verified with 3 new EnemySpawner tests."
 ```
 
@@ -64,7 +64,7 @@ finish-issue "Fixed the enemy spawn overlap by clamping spawn rings to the arena
 Run from **inside** a worktree (created by `start-task`) when non-issue work is done.
 
 ```bash
-cd ~/Desktop/game/.worktrees/task-update-nginx-config
+cd ~/Desktop/projects/game/.worktrees/task-update-nginx-config
 auto-pr "Update nginx config to add cache headers" "Adds Cache-Control for static assets so the shell stops re-downloading fonts on every load. Verified with curl -I against the running compose stack."
 ```
 

@@ -1,6 +1,6 @@
 # Adding a New Game
 
-The full repo-setup checklist (repo, vault, labels, CI, branch protection) lives in `.claude/rules/adding-a-game.md` — Claude follows it automatically. This page covers the **portal-side wiring** and the contracts a game must honor.
+The full repo-setup checklist (repo, vault, labels, CI, branch protection) lives in `.claude/skills/adding-a-game/SKILL.md` — Claude loads it when adding a game. This page covers the **portal-side wiring** and the contracts a game must honor.
 
 ---
 
@@ -56,5 +56,5 @@ location /<game>/ {
 
 ## Vault Wiring
 
-- Symlink the game's notes: `ln -s ~/Desktop/<game>/Notes ~/Desktop/game/Games/<game>`
+- Symlink the game's notes: `ln -s ~/Desktop/projects/<game>/Notes ~/Desktop/projects/game/Games/<game>`
 - Add `Games/<Game Name>.md` hub page, update `Home.md` game table
