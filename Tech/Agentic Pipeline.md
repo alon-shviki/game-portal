@@ -81,8 +81,8 @@ All scripts live **only** in the portal repo at `.claude/scripts/` (versioned); 
 
 **New machine setup:**
 ```bash
-git clone git@github.com:alon-shviki/game-portal.git ~/Desktop/game
-bash ~/Desktop/game/setup.sh
+git clone git@github.com:alon-shviki/game-portal.git ~/Desktop/projects/game
+bash ~/Desktop/projects/game/setup.sh
 ```
 
 ## Game Sub-Agent Pipelines
@@ -93,12 +93,12 @@ Each game keeps its own QA/test/docs/e2e sub-agents in its own repo (e.g. Bullet
 
 `game-portal`, `Bullet-Heaven`, `orbit-break`, and `iron-crypt`:
 - Direct pushes to `main` blocked
-- PRs require the `build` check to pass
+- PRs require the `ci / build` check to pass
 - `build` job: cache → `dotnet format --verify` → build → test
 - `push-image` job: runs only on merge to `main`, pushes to GHCR
 
-New games must follow the same pattern — see `.claude/rules/adding-a-game.md`.
+New games must follow the same pattern — see `.claude/skills/adding-a-game/SKILL.md`.
 
 ## Adding a New Project
 
-See `.claude/rules/adding-a-game.md` — it includes the full GitHub setup (labels, templates, CI, branch protection) so every new game gets this pipeline from day one.
+See `.claude/skills/adding-a-game/SKILL.md` — it includes the full GitHub setup (labels, templates, CI, branch protection) so every new game gets this pipeline from day one.

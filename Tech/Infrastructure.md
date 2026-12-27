@@ -5,7 +5,7 @@
 Everything runs from the portal compose. One command starts the whole stack:
 
 ```bash
-cd ~/Desktop/game && docker compose up
+cd ~/Desktop/projects/game && docker compose up
 # Portal shell  → http://localhost:3000
 # Bullet Heaven → http://localhost:3000/bh/          (direct dev port: 8080)
 # Orbit Break   → http://localhost:3000/orbit-break/ (direct dev port: 8081)
@@ -14,9 +14,9 @@ cd ~/Desktop/game && docker compose up
 
 Game client only (no auth/scores — for pure game dev):
 ```bash
-cd ~/Desktop/Bullet-Heaven/BulletHeaven.Client && dotnet run   # → http://localhost:5292
-cd ~/Desktop/orbit-break/OrbitBreak.Client && dotnet run        # Orbit Break
-cd ~/Desktop/iron-crypt/IronCrypt.Client && dotnet run          # Iron Crypt
+cd ~/Desktop/projects/Bullet-Heaven/BulletHeaven.Client && dotnet run   # → http://localhost:5292
+cd ~/Desktop/projects/orbit-break/OrbitBreak.Client && dotnet run        # Orbit Break
+cd ~/Desktop/projects/iron-crypt/IronCrypt.Client && dotnet run          # Iron Crypt
 ```
 
 ---
@@ -24,7 +24,7 @@ cd ~/Desktop/iron-crypt/IronCrypt.Client && dotnet run          # Iron Crypt
 ## Current Architecture
 
 ```
-docker-compose.yml  (~/Desktop/game/)
+docker-compose.yml  (~/Desktop/projects/game/)
   ├── nginx                :3000  → portal shell (static) + /api/auth/ → portal-auth
   │                                  + /bh/, /orbit-break/, /iron-crypt/ → game clients (base-href rewritten via sub_filter)
   ├── portal-auth          :5001  → ASP.NET Core — auth, scores, leaderboard (rate-limited login/register)
@@ -44,7 +44,7 @@ Games have **no standalone API server**. Auth, scores and leaderboard live entir
 ## Docker Compose
 
 ```yaml
-# ~/Desktop/game/docker-compose.yml
+# ~/Desktop/projects/game/docker-compose.yml
 services:
   nginx:                # portal — port 3000
   portal-auth:          # ASP.NET Core minimal API — port 5001 (built locally via `build: ./portal-auth`)

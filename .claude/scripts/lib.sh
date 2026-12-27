@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Shared helpers for the pipeline scripts (auto-pr, finish-issue).
-# Single source of truth — game repos reference these via ~/Desktop/game/.claude/scripts,
+# Single source of truth — game repos reference these via ~/Desktop/projects/game/.claude/scripts,
 # they do NOT keep their own copies (that drifts). See CLAUDE.md "Managed Repos".
 
 # wait_for_ci <pr-number>

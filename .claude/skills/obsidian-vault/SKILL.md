@@ -7,9 +7,9 @@ description: Search, create, and manage notes in the portal Obsidian vault with 
 
 ## Vault location
 
-`/home/alon/Desktop/game/`
+`/home/alon/Desktop/projects/game/`
 
-Structure (see `.claude/rules/obsidian.md` for the full rules):
+Each game repo has its own vault with `Notes/` inside it; the portal vault reaches those notes through a symlink.
 
 ```
 Home.md            ← dashboard
@@ -18,7 +18,7 @@ Design/            ← portal design notes
 Tech/              ← portal tech notes
 Games/
   <Game Name>.md   ← hub page per game
-  <game-folder>/   ← SYMLINK into ~/Desktop/<game-folder>/Notes
+  <game-folder>/   ← SYMLINK into ~/Desktop/projects/<game-folder>/Notes
 ```
 
 ## Naming conventions
@@ -39,8 +39,8 @@ Games/
 
 ### Search
 ```bash
-find -L "/home/alon/Desktop/game/" -name "*.md" | grep -i "keyword"   # by filename
-grep -Rl "keyword" "/home/alon/Desktop/game/" --include="*.md"        # by content
+find -L "/home/alon/Desktop/projects/game/" -name "*.md" | grep -i "keyword"   # by filename
+grep -Rl "keyword" "/home/alon/Desktop/projects/game/" --include="*.md"        # by content
 ```
 Or use the Grep/Glob tools on the vault path.
 
@@ -52,10 +52,28 @@ Or use the Grep/Glob tools on the vault path.
 ### Find backlinks
 ```bash
 # matches bare, aliased ([[Note Title|X]]), and path-qualified ([[Folder/Note Title]]) links
-grep -Rl "\[\[[^]]*Note Title" "/home/alon/Desktop/game/" --include="*.md"
+grep -Rl "\[\[[^]]*Note Title" "/home/alon/Desktop/projects/game/" --include="*.md"
 ```
 
-## Rules
+## Symlink Rule
 
-- `.obsidian/` is gitignored — never commit it.
-- `Games/<game-folder>` is a symlink — never replace with a copy.
+`Games/<game-folder>` is a symlink to the game's `Notes/` folder only — not the full repo. This keeps code files out of the portal vault index.
+
+Create the symlink when adding a new game:
+```bash
+ln -s ~/Desktop/projects/<game-folder>/Notes ~/Desktop/projects/game/Games/<game-folder>
+```
+
+## app.json — Always Set This
+
+Every vault (portal and each game) must have `.obsidian/app.json` with:
+```json
+{
+  "userIgnoreFilters": ["node_modules", "bin", "obj"]
+}
+```
+Prevents build artifacts from polluting the file index. Add more folders if the game stack generates other output dirs.
+
+## Gitignore Rule
+
+`.obsidian/` is gitignored in this repo and in every game repo. Obsidian writes personal workspace state (open tabs, cache, window layout) into it — that's per-machine, never shared. The `app.json` above is recreated when needed.

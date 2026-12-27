@@ -129,10 +129,8 @@ This repo is developed primarily with [Claude Code](https://docs.claude.com/en/d
 **`.claude/rules/`** holds supplementary docs loaded on demand rather than crammed into `CLAUDE.md` itself:
 
 - `architecture.md` — portal architecture, mirroring `Tech/Architecture.md`
-- `adding-a-game.md` — the full checklist for onboarding a new game into the portal
-- `obsidian.md` — vault structure and symlink conventions
 
-**`.claude/scripts/`** is the actual pipeline implementation — `start-issue`, `start-task`, `finish-issue`, `auto-pr`, and a shared `lib.sh`. They're repo-agnostic (each auto-detects the calling repo from its git remote) and live only here; Bullet Heaven and Orbit Break call them by absolute path (`bash ~/Desktop/game/.claude/scripts/start-issue <n>`) instead of vendoring their own copies.
+**`.claude/scripts/`** is the actual pipeline implementation — `start-issue`, `start-task`, `finish-issue`, `auto-pr`, and a shared `lib.sh`. They're repo-agnostic (each auto-detects the calling repo from its git remote) and live only here; Bullet Heaven and Orbit Break call them by absolute path (`bash ~/Desktop/projects/game/.claude/scripts/start-issue <n>`) instead of vendoring their own copies.
 
 **`.claude/commands/`** wraps those scripts as slash commands — `/start-issue`, `/start-task`, `/finish-issue`, `/auto-pr` — so a script invocation is one command instead of a full `bash .claude/scripts/...` line.
 
@@ -141,7 +139,8 @@ This repo is developed primarily with [Claude Code](https://docs.claude.com/en/d
 - `pick-work` — fetches open issues from every managed repo, scores and ranks them, and surfaces the top candidates when asked "what should I work on"
 - `ci-cd` — the mental model for this stack's two-stage CI/CD pipeline (.NET/Blazor WASM build → Docker image → GHCR), used when setting up or debugging a repo's GitHub Actions workflow
 - `review-diff` — runs a pre-merge checklist against the current worktree's diff before `finish-issue` or `auto-pr`
-- `obsidian-vault` — finds, creates, and organizes notes in this vault using wikilinks
+- `obsidian-vault` — finds, creates, and organizes notes in this vault using wikilinks; holds the vault and symlink conventions
+- `adding-a-game` — the full checklist for onboarding a new game into the portal
 
 **`.claude/hooks/`** — `block-main-edit.sh` and `block-main-commit.sh` are wired into `settings.json`'s `PreToolUse` and enforce "always work in a worktree, never commit to `main`" at the tool-call level, so the rule can't be skipped by accident. A `Stop` hook compiles `PortalAuth.Tests` after any `.cs` edit, blocking a session from finishing on a broken build.
 
