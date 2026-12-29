@@ -41,6 +41,7 @@ docker compose up --build
 | Bullet Heaven | http://localhost:3000/bh/ (dev-only direct: :8080) |
 | Orbit Break | http://localhost:3000/orbit-break/ (dev-only direct: :8081) |
 | Iron Crypt | http://localhost:3000/iron-crypt/ (dev-only direct: :8082) |
+| Cinderhook | http://localhost:3000/cinderhook/ (dev-only direct: :8083) |
 
 ### Run tests
 
@@ -73,6 +74,7 @@ nginx (:3000)
   /bh/*                 → bh-client            (base-href rewritten to /bh/)
   /orbit-break/*        → orbit-break-client   (base-href rewritten to /orbit-break/)
   /iron-crypt/*         → iron-crypt-client    (base-href rewritten to /iron-crypt/)
+  /cinderhook/*         → cinderhook-client    (base-href rewritten to /cinderhook/)
 ```
 
 **One JWT signing key** across every service. The portal auth server issues tokens on login/register; each game client stores the token in `localStorage["jwt"]` and sends it as `Authorization: Bearer` on every API call. Game clients expose **no** `/register` or `/login` of their own — auth is portal-only, and games have no database.
@@ -101,6 +103,7 @@ Passwords hashed with BCrypt (work factor 12). JWT claims: `sub` (user ID), `uni
 | Orbit Break | `ob` | [orbit-break](https://github.com/alon-shviki/orbit-break) | Active |
 | Iron Crypt | `ic` | [iron-crypt](https://github.com/alon-shviki/iron-crypt) | Active |
 | Duskherd | `dh` | [duskherd](https://github.com/alon-shviki/duskherd) | Shelved |
+| Cinderhook | `ch` | [cinderhook](https://github.com/alon-shviki/cinderhook) | Active |
 
 Each game is a self-contained Blazor WASM client with its own nginx image, proxying `/api/scores` and `/api/leaderboard` back to `portal-auth`. No game has its own API server or database — see each repo's README for details.
 

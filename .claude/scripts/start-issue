@@ -10,6 +10,7 @@ declare -A REPOS=(
   [bh]="alon-shviki/Bullet-Heaven"
   [ob]="alon-shviki/orbit-break"
   [ic]="alon-shviki/iron-crypt"
+  [ch]="alon-shviki/cinderhook"
   [dh]="alon-shviki/duskherd"
 )
 declare -A ROOTS=(
@@ -17,6 +18,7 @@ declare -A ROOTS=(
   [bh]="$HOME/Desktop/projects/Bullet-Heaven"
   [ob]="$HOME/Desktop/projects/orbit-break"
   [ic]="$HOME/Desktop/projects/iron-crypt"
+  [ch]="$HOME/Desktop/projects/cinderhook"
   [dh]="$HOME/Desktop/projects/duskherd"
 )
 # ─────────────────────────────────────────────────────────────────────────────
