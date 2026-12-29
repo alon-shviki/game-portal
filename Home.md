@@ -10,6 +10,7 @@ A single platform hosting multiple browser games. One account, shared leaderboar
 | [[Games/Orbit Break]] | ✅ Playable core | Blazor WASM | :8081 |
 | [[Games/Iron Crypt]] | ✅ Playable — 8 phases built | Blazor WASM | :8082 |
 | [[Games/Duskherd]] | ⏸ Shelved — off the portal | Blazor WASM | — |
+| [[Games/Cinderhook]] | ✅ Playable core | Blazor WASM | :8083 |
 
 ## Portal
 
@@ -37,5 +38,5 @@ A single platform hosting multiple browser games. One account, shared leaderboar
 ## Links
 
 - [[Games/Bullet Heaven]] — full game page
-- [[Games/Orbit Break]] · [[Games/Iron Crypt]] · [[Games/Duskherd]] — game pages
+- [[Games/Orbit Break]] · [[Games/Iron Crypt]] · [[Games/Duskherd]] · [[Games/Cinderhook]] — game pages
 - [[Roadmap]] — status of all tasks + what's next
