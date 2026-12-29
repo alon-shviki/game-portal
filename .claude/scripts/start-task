@@ -9,12 +9,14 @@ declare -A REPOS=(
   [bh]="alon-shviki/Bullet-Heaven"
   [ob]="alon-shviki/orbit-break"
   [ic]="alon-shviki/iron-crypt"
+  [dh]="alon-shviki/duskherd"
 )
 declare -A ROOTS=(
   [portal]="$HOME/Desktop/projects/game"
   [bh]="$HOME/Desktop/projects/Bullet-Heaven"
   [ob]="$HOME/Desktop/projects/orbit-break"
   [ic]="$HOME/Desktop/projects/iron-crypt"
+  [dh]="$HOME/Desktop/projects/duskherd"
 )
 
 NAME="$1"
