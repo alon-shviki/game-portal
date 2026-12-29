@@ -9,7 +9,7 @@ A single platform hosting multiple browser games. One account, shared leaderboar
 | [[Games/Bullet Heaven]] | ✅ Live | Blazor WASM | :8080 |
 | [[Games/Orbit Break]] | ✅ Playable core | Blazor WASM | :8081 |
 | [[Games/Iron Crypt]] | ✅ Playable — 8 phases built | Blazor WASM | :8082 |
-| [[Games/Duskherd]] | 🚧 First build | Blazor WASM | :8083 |
+| [[Games/Duskherd]] | ⏸ Shelved — off the portal | Blazor WASM | — |
 
 ## Portal
 

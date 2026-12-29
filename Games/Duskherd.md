@@ -2,7 +2,7 @@
 
 > Night herding game. You never control the moths, only the lantern they follow. Lead the flock into a moonflower: bigger harvests score far more, but bats and webs punish a big lit flock.
 
-**Play:** http://localhost:3000/duskherd/ (via `docker compose up`; direct dev port 8083) or `dotnet run --project Duskherd.Client`
+**Play:** `dotnet run --project Duskherd.Client` (removed from the portal)
 
 ## Tech Stack
 
@@ -10,7 +10,7 @@ Blazor WASM (.NET 10), canvas drawn from JS, no asset files. Auth, scores and le
 
 ## Status
 
-First build. Published: [alon-shviki/duskherd](https://github.com/alon-shviki/duskherd), image `ghcr.io/alon-shviki/duskherd-client`. Not yet playtested by a person.
+Shelved: playtested and judged not fun enough (no attack, indirect control, little to unlock). Repo and image are kept.
 
 ## Notes
 
